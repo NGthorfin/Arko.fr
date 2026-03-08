@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Arko Portfolio</title>
+
+<style>
+
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Consolas, monospace;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND ANIMATION */
+
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:radial-gradient(circle,#00eaff22,transparent);
+animation:bgmove 8s infinite linear;
+z-index:-1;
+}
+
+@keyframes bgmove{
+0%{transform:translate(-25%,-25%)}
+50%{transform:translate(-30%,-30%)}
+100%{transform:translate(-25%,-25%)}
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(0,0,0,0.85);
+backdrop-filter:blur(8px);
+display:flex;
+justify-content:center;
+gap:40px;
+padding:18px;
+border-bottom:1px solid #00eaff33;
+z-index:999;
+animation:navfade 1s ease;
+}
+
+@keyframes navfade{
+from{opacity:0;transform:translateY(-20px)}
+to{opacity:1}
+}
+
+nav a{
+color:#aaa;
+text-decoration:none;
+font-size:18px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#00eaff;
+text-shadow:0 0 10px #00eaff;
+transform:scale(1.1);
+}
+
+/* SECTIONS */
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+padding:120px 20px;
+animation:fadeup 1.2s ease;
+}
+
+@keyframes fadeup{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* PROFILE */
+
+.profile{
+text-align:center;
+max-width:600px;
+}
+
+.profile img{
+width:200px;
+height:200px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid #00eaff;
+box-shadow:
+0 0 20px #00eaff,
+0 0 40px #00eaff;
+margin-bottom:25px;
+animation:avatarGlow 3s infinite alternate;
+}
+
+@keyframes avatarGlow{
+from{
+box-shadow:0 0 20px #00eaff;
+}
+to{
+box-shadow:0 0 60px #00eaff;
+}
+}
+
+.profile h1{
+font-size:45px;
+letter-spacing:3px;
+}
+
+.profile p{
+color:#888;
+margin-top:6px;
+}
+
+/* PROJECTS */
+
+.projects{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:35px;
+max-width:1000px;
+margin-top:60px;
+}
+
+.card{
+background:#0d0d0d;
+border:1px solid #00eaff22;
+border-radius:15px;
+padding:35px;
+text-align:center;
+transition:0.4s;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:"";
+position:absolute;
+width:150%;
+height:150%;
+background:linear-gradient(45deg,transparent,#00eaff22,transparent);
+top:-50%;
+left:-50%;
+transform:rotate(25deg);
+}
+
+.card:hover{
+transform:translateY(-12px) scale(1.02);
+border-color:#00eaff;
+box-shadow:0 0 40px #00eaff44;
+}
+
+/* PALMARES */
+
+.palmares{
+background:#0d0d0d;
+border-radius:15px;
+padding:40px;
+margin-top:40px;
+border:1px solid #00eaff22;
+width:600px;
+text-align:center;
+animation:fadeup 1.5s ease;
+}
+
+.palmares p{
+margin:10px 0;
+color:#ccc;
+transition:0.3s;
+}
+
+.palmares p:hover{
+color:#00eaff;
+transform:translateX(5px);
+}
+
+/* CONTACT */
+
+.contacts{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+margin-top:50px;
+max-width:900px;
+}
+
+.embed{
+background:#0d0d0d;
+border-radius:12px;
+padding:25px;
+border:1px solid #00eaff22;
+transition:0.4s;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.embed::before{
+content:"";
+position:absolute;
+width:150%;
+height:150%;
+background:linear-gradient(60deg,transparent,#00eaff33,transparent);
+top:-50%;
+left:-50%;
+}
+
+.embed:hover{
+transform:scale(1.07);
+border-color:#00eaff;
+box-shadow:0 0 30px #00eaff55;
+}
+
+.embed h3{
+color:#00eaff;
+margin-bottom:10px;
+}
+
+.embed a{
+color:#aaa;
+text-decoration:none;
+font-size:14px;
+}
+
+.embed a:hover{
+color:white;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:30px;
+color:#666;
+animation:fadeup 2s ease;
+}
+
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width:900px){
+
+.projects{
+grid-template-columns:1fr 1fr;
+}
+
+.contacts{
+grid-template-columns:1fr 1fr;
+}
+
+}
+
+@media (max-width:600px){
+
+nav{
+gap:15px;
+font-size:14px;
+}
+
+.profile img{
+width:150px;
+height:150px;
+}
+
+.profile h1{
+font-size:32px;
+}
+
+.projects{
+grid-template-columns:1fr;
+}
+
+.contacts{
+grid-template-columns:1fr;
+}
+
+.palmares{
+width:90%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<a href="#home">Accueil</a>
+<a href="#projects">Projets</a>
+<a href="#palmares">Palmarès</a>
+<a href="#contact">Contact</a>
+
+</nav>
+
+
+<section id="home">
+
+<div class="profile">
+
+<img src="profile.jpg">
+
+<h1>ARKO</h1>
+
+<p>Discord : v2z9x</p>
+<p>ID : 1450828052929056768</p>
+
+</div>
+
+</section>
+
+
+<section id="projects">
+
+<h1>Mes Projets</h1>
+
+<div class="projects">
+
+<div class="card">
+<h3>Own Only Clxn</h3>
+<p>Projet en développement</p>
+</div>
+
+<div class="card">
+<h3>Own Henz Shop</h3>
+<p>Boutique / services</p>
+</div>
+
+<div class="card">
+<h3>Own Arko Corp</h3>
+<p>Organisation & développement</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section id="palmares">
+
+<h1>Palmarès Modérateur</h1>
+
+<div class="palmares">
+
+<p>Helper — Graphfr</p>
+<p>Modérateur — KnS</p>
+<p>Modérateur — Henshu</p>
+<p>Modérateur — Voltaria</p>
+<p>Gérant Mod — Tinso</p>
+
+</div>
+
+</section>
+
+
+<section id="contact">
+
+<h1>Contacts</h1>
+
+<div class="contacts">
+
+<div class="embed">
+<h3>TikTok</h3>
+<a href="https://www.tiktok.com/@arko.fnbr?_r=1&_t=ZG-94WAcoTNJAH">Voir profil</a>
+</div>
+
+<div class="embed">
+<h3>Behance</h3>
+<a href="https://www.behance.net/thorfinnnzoff">Voir profil</a>
+</div>
+
+<div class="embed">
+<h3>YouTube</h3>
+<a href="https://youtube.com/@arko.devsansargent?si=T4Q9sueFJySFhMRj">Voir chaîne</a>
+</div>
+
+<div class="embed">
+<h3>Discord</h3>
+<a href="https://discord.gg/WMPuZqxST">Rejoindre</a>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© Arko Portfolio
+
+</footer>
+
+</body>
+</html>
